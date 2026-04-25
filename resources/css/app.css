@@ -1,0 +1,101 @@
+/* body*/
+body{
+/* background: #99cde0 !important; */
+background: linear-gradient(to bottom, #169aca, #ffffff);
+
+}
+   
+/* Login Form */
+#login{
+    background: radial-gradient(circle, #56b0d1, #1128f59e,rgb(0, 183, 255));
+ 
+}
+#img {
+    width: 65%;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.logo-image-part {
+    position: absolute;
+    top: -155px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+/* End Login Form */
+/* FORM WRAPPER */
+.registration-form {
+    max-width: 650px;
+    margin: 120px auto;
+    background: #ffffff10;
+    backdrop-filter: blur(6px);
+    padding: 30px 35px;
+    border-radius: 12px;
+    border: 1px solid #f8f3f3cc;
+    border-width: 5px;
+    /* color: #0e0d0d; */
+}
+
+/* FORM HEADING */
+.registration-form h3 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: bold;
+    color: #0f0f0f;
+}
+
+/* LABELS */
+.registration-form .form-label {
+    font-weight: 600;
+    color: #0e0d0d;
+}
+
+/* INPUT FIELDS */
+.registration-form .form-control {
+    background: #ffffff61;
+    border: 1px solid #ffffffaf;
+    color: rgb(12, 11, 11);
+    padding: 10px 12px;
+}
+
+
+.registration-form .form-control:focus {
+    background: #ffffff25;
+    border-color: #0dcaf0;
+    color: rgb(17, 15, 15);
+    box-shadow: 0 0 5px #0dcaf0;
+}
+
+/* RADIO SECTION */
+.role-box {
+    padding: 15px;
+    border: 1px solid #ffffff25;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* SUB-SECTIONS (Mentor/Candidate) */
+.role-section {
+    background: #ffffff15;
+    border: 1px solid #ffffff25;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* Section Titles */
+.role-section h4 {
+    color: #0dcaf0;
+    border-left: 4px solid #0dcaf0;
+    padding-left: 10px;
+    margin-bottom: 15px;
+}
+
+/* BUTTON */
+.registration-form button {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+}
