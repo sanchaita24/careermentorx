@@ -7,9 +7,9 @@
 
     <hr class="text-white mx-3"> @if(Auth::user()->role == 'admin')
     <small class="text-muted mx-3 mt-2 d-block"> MANAGEMENT</small>
-    <a href="{{ url('/dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
-    <a href="#"><i class=" fas fa-chalkboard-teacher"></i> Mentors</a>
-    <a href="#"><i class="fas fa-user-graduate"></i> Students</a>
+    <a href="{{ url('admin/dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+    <a href="{{ url('admin/mentor_list') }}"><i class=" fas fa-chalkboard-teacher"></i> Mentors</a>
+    <a href="{{ url('admin/candidate_list') }}"><i class="fas fa-user-graduate"></i> Candidates</a>
     <a href="#"><i class="fas fa-calendar-check"></i> Sessions</a>
     <a href="#"><i class="fas fa-wallet"></i> Revenue & Payouts</a>
     @endif

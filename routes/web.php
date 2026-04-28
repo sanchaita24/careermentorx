@@ -18,37 +18,43 @@ use App\Http\Middleware\CheckRole;
 |
 */
 
-    // Route::get('/', function () {
-    //     return view('welcome');
-    // });
+    Route::get('/', function () {
+        return view('welcome');
+    });
 
 // registration
-Route::get('/login',[RegistrationControll::class,'login_form'])->name('login');
-Route::get("/", function () {
-    if(Auth::check()){
-        return redirect('/dashboard');
-    }else{
-         return redirect('/login');
+// Route::get('/login',[RegistrationControll::class,'login_form'])->name('login');
+
+
+Route::get('/login', function () {
+    if (Auth::check()) {
+        return redirect(Auth::user()->role . '/dashboard');
     }
-   
-});
+    return app(\App\Http\Controllers\RegistrationControll::class)->login_form();
+})->name('login');
 
 Route::post('/login',[RegistrationControll::class,'login_submit']);
-Route::get('/registration',[RegistrationControll::class,'registration_form']);
+Route::get('/registration',[RegistrationControll::class,'registration_form'])->name('registration');
+Route::get('/get-countries', [RegistrationControll::class, 'getCountries']);
+Route::get('/get-states/{code}', [RegistrationControll::class, 'getStates']);
 Route::post('/register', [RegistrationControll::class, 'insert_data'])->name('register.submit');
+Route::get('/logout',[RegistrationControll::class,'logout'])->name('logout');
 
-Route::get('/logout', [RegistrationControll::class, 'logout'])->name('logout');
 /* imp routes */
 Route::get('/sidebar',[Dashbord::class,'sidebar']);
 
 //Admin er auth check 
-Route::middleware(['auth','CheckRole:admin'])->group(function(){
-    Route::get('/dashboard',[Dashbord::class,'dashboard'])->middleware('auth');
+Route::middleware(['auth','CheckRole:admin'])->prefix('admin')->group(function(){
+   // Route::get('/dashboard',[Dashbord::class,'dashboard']);
     Route::get('/dashboard',[Dashbord::class,'getUserData']);
+    Route::get('/profile',[Dashbord::class,'admin_profile_page']);
+    Route::get('/mentor_list',[Dashbord::class,'admin_mentor_list']);
+    Route::get('/candidate_list',[Dashbord::class,'admin_candidate_list']);
+    Route::post('/admin_view',[Dashbord::class,'admin_view']);
 });
 
 
-Route::get('/logout',[RegistrationControll::class,'logout'])->name('logout');
+
 
 //mentor part
 

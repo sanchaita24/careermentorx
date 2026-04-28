@@ -18,6 +18,8 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('role', ['candidate','mentor','admin'])->default('admin');
+            $table->string('country')->nullable();
+            $table->string('state')->nullable();
             $table->string('status')->integer();
             $table->string('phone')->nullable();
             $table->string('profile_photo');

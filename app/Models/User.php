@@ -22,6 +22,8 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'country',   
+        'state', 
         'status',
         'phone',
         'profile_photo'

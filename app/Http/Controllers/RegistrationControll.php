@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Hash;                      
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Support\Facades\Http;
 
 class RegistrationControll extends Controller
 {
@@ -20,6 +20,24 @@ class RegistrationControll extends Controller
        return view('registration');
     }
     
+            public function getCountries()
+        {
+            $response = Http::withHeaders([
+                'X-CSCAPI-KEY' => env('CSC_API_KEY')
+            ])->get('https://api.countrystatecity.in/v1/countries');
+
+            return response()->json($response->json());
+        }
+
+        public function getStates($code)
+        {
+            $response = Http::withHeaders([
+                'X-CSCAPI-KEY' => env('CSC_API_KEY')
+            ])->get("https://api.countrystatecity.in/v1/countries/$code/states");
+
+            return response()->json($response->json());
+        }
+
     public function insert_data(Request $req)
     {
         /** --------------------
@@ -30,6 +48,8 @@ class RegistrationControll extends Controller
             'email'         => 'required|email|unique:users,email',
             'password'      => 'required|min:2',
             'role'          => 'required|in:admin,candidate,mentor',
+            'country'       => 'required|string',
+            'state'         => 'required|string',
             'phone'         => 'required|string|max:15',
             'profile_photo' => 'nullable|image|mimes:jpg,jpeg,png,webp',
         ]);
@@ -57,6 +77,9 @@ class RegistrationControll extends Controller
             'email'         => $validated['email'],
             'password'      => Hash::make($validated['password']),
             'role'          => $role,
+             'country'       => $validated['country'],
+             'state'         => $validated['state'],
+
             'phone'         => $validated['phone'] ?? null,
             'status'        => $status,
             'profile_photo' => $photoName,
@@ -76,7 +99,8 @@ class RegistrationControll extends Controller
             $this->storeCandidate($req, $user);
         }
 
-        return back()->with('success', 'Registration successful');
+        // return back()->with('success', 'Registration successful');
+         return redirect('/login');
     }
 
       /** ====================
@@ -131,13 +155,16 @@ class RegistrationControll extends Controller
        return view('login');
     }
 
+
     /**========
      * login
      ==========*/
             public function login_submit(Request $request)
         {
 
-       
+            $request->merge([
+                'email'=>strtolower($request->email)
+            ]);
             $credentials = $request->only('email', 'password');
           
             $user=User::where('email',$request->email)->first();

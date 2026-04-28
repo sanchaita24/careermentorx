@@ -1,26 +1,20 @@
 /* body*/
-body{
-/* background: #99cde0 !important; */
-background: linear-gradient(to bottom, #169aca, #ffffff);
-
-}
-   
-/* Login Form */
-#login{
-    background: radial-gradient(circle, #56b0d1, #1128f59e,rgb(0, 183, 255));
- 
-}
-#img {
-    width: 65%;
-    border-radius: 50%;
-    padding: 5px;
+body {
+    /* background: #99cde0 !important; */
+    background: linear-gradient(to bottom, #169aca, #e4d5d5);
 }
 
-.logo-image-part {
+/* .logo-image-part {
     position: absolute;
     top: -155px;
     left: 50%;
     transform: translateX(-50%);
+    text-align: center;
+} */
+.logo-image-part {
+    position: relative;
+    top: 0;
+    margin-bottom: 8px;
     text-align: center;
 }
 /* End Login Form */
@@ -59,7 +53,6 @@ background: linear-gradient(to bottom, #169aca, #ffffff);
     padding: 10px 12px;
 }
 
-
 .registration-form .form-control:focus {
     background: #ffffff25;
     border-color: #0dcaf0;
@@ -94,6 +87,74 @@ background: linear-gradient(to bottom, #169aca, #ffffff);
 
 /* BUTTON */
 .registration-form button {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+}
+
+/* LOGIN CSS */
+/* Login Form */
+#login {
+    background: radial-gradient(circle, #56b0d1, #1128f59e, rgb(0, 183, 255));
+}
+/* #img {
+    width: 65%;
+    height: 142px;
+    border-radius: 50%;
+    padding: 5px;
+} */
+
+#img {
+    width: 120px;
+    height: auto; /* REMOVE fixed height */
+    display: block;
+    margin: 0 auto 10px;
+}
+
+.login-form {
+    max-width: 40%;
+    margin: 120px auto;
+    background: #ffffff10;
+    backdrop-filter: blur(6px);
+    padding: 30px 35px;
+    border-radius: 12px;
+    border: 1px solid #f8f3f3cc;
+    border-width: 5px;
+    /* color: #0e0d0d; */
+}
+
+/* FORM HEADING */
+.login-form h3 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: bold;
+    color: #0f0f0f;
+}
+
+/* LABELS */
+.login-form .form-label {
+    font-weight: 600;
+    color: #0e0d0d;
+}
+
+/* INPUT FIELDS */
+.login-form .form-control {
+    background: #ffffff61;
+    border: 1px solid #ffffffaf;
+    color: rgb(12, 11, 11);
+    padding: 10px 12px;
+}
+
+.login-form .form-control:focus {
+    background: #ffffff25;
+    border-color: #0dcaf0;
+    color: rgb(17, 15, 15);
+    box-shadow: 0 0 5px #0dcaf0;
+}
+
+/* BUTTON */
+.login-form button {
     width: 100%;
     padding: 12px;
     font-size: 18px;

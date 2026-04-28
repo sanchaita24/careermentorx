@@ -84,6 +84,19 @@
 </head>
 
 <body>
+    <!-- 🔝 Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="{{ asset('images/bg-remove-logo.png') }}" alt="Logo" width="&0" height="60" class="me-2">
+                <span class="fw-bold"></span>
+            </a>
+            <div>
+                <a href="{{ url('/login') }}" class="btn btn-outline-light me-2">Login</a>
+                <a href="{{ url('/registration') }}" class="btn btn-warning">Register</a>
+            </div>
+        </div>
+    </nav>
 
     <div class="container py-5">
         <div class="row">
@@ -94,7 +107,8 @@
                         <img src="{{ asset('images/user-image.jpg') }}" class="rounded-circle profile-img"
                             alt="{{ Auth::user()->name }}">
                         <h1 class="mt-3 fw-bold h3">{{ Auth::user()->name }}</h1>
-                        <p class="text-muted"><i class="fas fa-map-marker-alt"></i> West Bengal, India | Candidate</p>
+                        <p class="text-muted"><i class="fas fa-map-marker-alt"></i> West Bengal, India |
+                            {{ Auth::user()->role }}</p>
                         <p class="text-primary fw-bold">Software Architect</p>
                         <div class="rating text-warning mb-3">
                             <i class="fas fa-star"></i> 4.9 (120 Reviews)
